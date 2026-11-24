@@ -1,0 +1,9 @@
+{
+  "name": "sabedor-nextjs-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix sabedor-nextjs run dev",
+    "build": "npm --prefix sabedor-nextjs run build",
+    "start": "npm --prefix sabedor-nextjs run start"
+  }
+}
