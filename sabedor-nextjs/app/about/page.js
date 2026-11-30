@@ -1,21 +1,44 @@
 import PageBanner from "@/components/PageBanner";
-import { aboutParagraphs, reasons } from "@/lib/site";
+import { aboutParagraphs, reasons, site } from "@/lib/site";
+import DemoButton from "@/components/DemoButton";
 
-export const metadata = { title: "About us" };
+export const metadata = { title: "About us | Sabedor Software" };
 
 export default function About() {
   return (
     <>
-      <PageBanner title="About us" />
+      <PageBanner title="About Sabedor Software" />
       <section className="section">
         <div className="wrap split">
           <div>
-            <h2 className="title">Why Sabedor?</h2>
+            <h2 className="title">Why Sabedor Software?</h2>
             {aboutParagraphs.map((p) => <p key={p}>{p}</p>)}
+
+            <div style={{ marginTop: "2rem", padding: "1.5rem", background: "var(--paper, #f7f7f7)", borderRadius: "8px" }}>
+              <h3>Official Contact & Social Channels</h3>
+              <p style={{ marginTop: "0.5rem", lineHeight: "1.8" }}>
+                {site.contacts.map((c) => (
+                  <span key={c.label} style={{ display: "block" }}>
+                    <strong>{c.label}:</strong> <a href={`tel:${c.tel}`}>{c.number}</a>
+                  </span>
+                ))}
+              </p>
+              <div style={{ marginTop: "1rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                <a href={site.socials.youtube.url} target="_blank" rel="noopener noreferrer" style={{ color: "#dc2626", fontWeight: 600 }}>
+                  ▶ YouTube Channel: {site.socials.youtube.name}
+                </a>
+                <a href={site.socials.instagram.url} target="_blank" rel="noopener noreferrer" style={{ color: "#db2777", fontWeight: 600 }}>
+                  📷 Instagram: {site.socials.instagram.handle}
+                </a>
+              </div>
+            </div>
           </div>
           <div>
             <h2 className="title">Reasons to choose Sabedor Software</h2>
             <ul className="ticks">{reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+            <div style={{ marginTop: "2rem" }}>
+              <DemoButton>Book a free demo class</DemoButton>
+            </div>
           </div>
         </div>
       </section>

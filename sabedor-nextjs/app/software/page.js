@@ -11,7 +11,7 @@ export default function Software() {
       <section className="section">
         <div className="wrap split">
           <div>
-            <h2 className="title">Why Sabedor?</h2>
+            <h2 className="title">Why Sabedor Software ?</h2>
             {softwareParagraphs.map((p) => <p key={p}>{p}</p>)}
           </div>
           <div>
