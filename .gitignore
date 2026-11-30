@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+.env.local
+.env
+email-backend/node_modules
+email-backend/.env

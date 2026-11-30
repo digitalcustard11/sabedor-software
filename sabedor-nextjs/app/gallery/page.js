@@ -2,7 +2,6 @@ import PageBanner from "@/components/PageBanner";
 import { getGallery } from "@/lib/data";
 
 export const metadata = { title: "Gallery" };
-export const dynamic = "force-dynamic";
 
 export default async function Gallery() {
   const images = await getGallery();
@@ -23,7 +22,7 @@ export default async function Gallery() {
           <div className="gallery">
             {images.map((g) => (
               <a
-                key={g._id}
+                key={g.id || g._id || g.src}
                 href={g.src}
                 target="_blank"
                 rel="noreferrer"

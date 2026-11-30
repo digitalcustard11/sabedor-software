@@ -8,7 +8,6 @@ const quick = [
   ["/software", "Software Development"],
   ["/gallery", "Gallery"],
   ["/contact", "Contact us"],
-  ["/admin", "Admin Portal"],
 ];
 
 const featuredCourses = [

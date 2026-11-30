@@ -4,6 +4,9 @@
   "scripts": {
     "dev": "npm --prefix sabedor-nextjs run dev",
     "build": "npm --prefix sabedor-nextjs run build",
-    "start": "npm --prefix sabedor-nextjs run start"
+    "export": "npm --prefix sabedor-nextjs run build",
+    "start": "npm --prefix sabedor-nextjs run start",
+    "backend": "npm --prefix email-backend start",
+    "backend:test": "npm --prefix email-backend test"
   }
 }

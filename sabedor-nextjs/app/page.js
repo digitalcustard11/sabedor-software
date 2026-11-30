@@ -3,8 +3,6 @@ import DemoButton from "@/components/DemoButton";
 import { getCourses } from "@/lib/data";
 import { highlights, areas, mission, site } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
-
 export default async function Home() {
   const courses = await getCourses();
   return (

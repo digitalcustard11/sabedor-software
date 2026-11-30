@@ -8,7 +8,6 @@ export const metadata = {
   description:
     "Explore our complete curriculum for .NET FullStack, Fullstack Java, Manual & Automation Testing, Python Full Stack, AI, Android, Data Analytics, and Data Science.",
 };
-export const dynamic = "force-dynamic";
 
 export default async function Courses() {
   const courses = await getCourses();
@@ -40,7 +39,7 @@ export default async function Courses() {
           {courses.length ? (
             <CourseTabs courses={courses} />
           ) : (
-            <p>No courses found. Check MONGODB_URI and run <code>npm run seed</code>.</p>
+            <p>Course curriculum will be available shortly.</p>
           )}
         </div>
       </section>

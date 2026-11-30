@@ -5,8 +5,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
   outputFileTracingRoot: __dirname,
-  serverExternalPackages: ["mongoose"],
 };
 
 export default nextConfig;
