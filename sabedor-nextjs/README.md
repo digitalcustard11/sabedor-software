@@ -1,38 +1,25 @@
-# Sabedor Software India - Next.js Static Website
+# Sabedor Software - Unified Next.js Application
 
-Production-ready modern website for Sabedor Software (Home, About, Software Development, Courses, Gallery, Contact, and Demo Booking).
+Modern Next.js application for Sabedor Software (Home, About, Software Development, Courses, Gallery, Contact, and Demo Booking) with integrated SMTP email dispatch.
 
-## Architecture
+## Features
 
-- **Frontend (`sabedor-nextjs/`)**: High-performance static Next.js application (`output: 'export'`), pre-rendered for instant page loads and zero database latency. Can be hosted on Hostinger, Apache, Nginx, Vercel, or Netlify.
-- **Email Backend (`email-backend/`)**: Lightweight, secure Node.js service using Express + Nodemailer SMTP to deliver enquiry and demo request emails directly to the administration desk with auto-confirmation to the student.
+- **Integrated Backend Route**: Contact and Demo enquiries are processed directly by `/api/contact` using Next.js App Router route handlers.
+- **Automated Emails**: Uses Nodemailer to send branded admin notification emails and student confirmation receipts.
+- **Built-in Security**: Honeypot spam filtering, IP-based rate limiting, input sanitization, and header injection protection.
 
-## Setup & Development
-
-From root directory:
+## Setup & Running
 
 ```bash
-# 1. Install frontend dependencies
-npm --prefix sabedor-nextjs install
+# Install dependencies
+npm install
 
-# 2. Install email backend dependencies
-npm --prefix email-backend install
-
-# 3. Configure email credentials in email-backend/.env:
-# (Copy from email-backend/.env.example)
-
-# 4. Run frontend development server:
+# Start development server
 npm run dev
 
-# 5. In another terminal, run email backend:
-npm run backend
-```
-
-## Production Build & Static Export
-
-```bash
-# Builds and exports static HTML/CSS/JS into sabedor-nextjs/out
+# Build for production
 npm run build
-```
 
-The exported site in `sabedor-nextjs/out` is ready to upload to `public_html` on Hostinger or any static web hosting.
+# Start production server
+npm run start
+```

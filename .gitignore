@@ -3,5 +3,4 @@ node_modules
 out
 .env.local
 .env
-email-backend/node_modules
-email-backend/.env
+*.log

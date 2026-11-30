@@ -1,4 +1,4 @@
-import { escapeHtml } from "../utils/sanitize.js";
+import { escapeHtml } from "../sanitize.js";
 
 /**
  * Generates responsive HTML email for Student Confirmation
