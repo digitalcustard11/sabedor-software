@@ -1,34 +1,38 @@
-# Sabedor Software India - Next.js + MongoDB
+# Sabedor Software India - Next.js Static Website
 
-Rebuild of sabedorsoftware.com (Home, About, Software development, Courses, Gallery, Contact).
+Production-ready modern website for Sabedor Software (Home, About, Software Development, Courses, Gallery, Contact, and Demo Booking).
 
-## Setup
+## Architecture
+
+- **Frontend (`sabedor-nextjs/`)**: High-performance static Next.js application (`output: 'export'`), pre-rendered for instant page loads and zero database latency. Can be hosted on Hostinger, Apache, Nginx, Vercel, or Netlify.
+- **Email Backend (`email-backend/`)**: Lightweight, secure Node.js service using Express + Nodemailer SMTP to deliver enquiry and demo request emails directly to the administration desk with auto-confirmation to the student.
+
+## Setup & Development
+
+From root directory:
 
 ```bash
-npm install
-cp .env.example .env.local     # then edit MONGODB_URI, ADMIN_USER, ADMIN_PASS
-npm run seed                   # loads courses + gallery into MongoDB (Node 20+)
-npm run dev                    # http://localhost:3000
+# 1. Install frontend dependencies
+npm --prefix sabedor-nextjs install
+
+# 2. Install email backend dependencies
+npm --prefix email-backend install
+
+# 3. Configure email credentials in email-backend/.env:
+# (Copy from email-backend/.env.example)
+
+# 4. Run frontend development server:
+npm run dev
+
+# 5. In another terminal, run email backend:
+npm run backend
 ```
 
-## What is stored in MongoDB
+## Production Build & Static Export
 
-| Collection | Used by |
-| --- | --- |
-| `courses` | /courses tabs, home page course list |
-| `galleryimages` | /gallery |
-| `contacts` | /contact form (POST /api/contact) |
-| `demorequests` | "Book a free demo" dialog (POST /api/demo) |
+```bash
+# Builds and exports static HTML/CSS/JS into sabedor-nextjs/out
+npm run build
+```
 
-View enquiries at `/admin` (browser asks for ADMIN_USER / ADMIN_PASS).
-
-## Before you launch
-
-1. Copy `gallery1.jpg` ... `gallery6.jpg` from the old site into `public/images/`.
-2. Fill in the VB .Net syllabus (the old site repeated the PHP MySQL text there) - edit `scripts/seed.mjs` and re-run `npm run seed`, or edit the document in MongoDB.
-3. Add durations for Web Designing and Game Programming (the old site had none).
-4. The old site had an MKCL page linked in the footer that was not in the export; add it if you still need it.
-
-## Deploy
-
-Push to GitHub, import in Vercel, and set `MONGODB_URI`, `ADMIN_USER`, `ADMIN_PASS`. Use MongoDB Atlas for the database.
+The exported site in `sabedor-nextjs/out` is ready to upload to `public_html` on Hostinger or any static web hosting.
