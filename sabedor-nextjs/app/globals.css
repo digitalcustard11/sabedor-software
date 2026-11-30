@@ -208,12 +208,12 @@ img {
   position: relative;
   background-color: var(--ink);
   background-image:
-    linear-gradient(135deg, rgba(14, 26, 43, 0.88) 0%, rgba(14, 26, 43, 0.78) 50%, rgba(14, 26, 43, 0.92) 100%),
+    linear-gradient(135deg, rgba(37, 58, 86, 0.88) 0%, rgba(14, 26, 43, 0.78) 50%, rgba(14, 26, 43, 0.92) 100%),
     url('/images/hero-background.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  color: #fff;
+  color: #ffffff;
   padding: 4.5rem 0;
 }
 
