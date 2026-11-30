@@ -319,9 +319,247 @@ img {
   padding: 2.5rem 0;
 }
 
+/* ==========================================================================
+   Modern Colorful Buttons System
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.82rem 1.65rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  white-space: nowrap;
+  letter-spacing: 0.015em;
+  background: linear-gradient(135deg, #ff5e36 0%, #f97316 48%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+              0 4px 18px rgba(234, 88, 12, 0.38),
+              0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.22s ease;
+}
+
+/* Glossy light-shimmer reflection effect across all buttons */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 90%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  left: 140%;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+              0 8px 26px rgba(234, 88, 12, 0.52),
+              0 3px 8px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+              0 2px 8px rgba(234, 88, 12, 0.3);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #ff7b2b;
+  outline-offset: 3px;
+}
+
+/* 1. "Book a free demo" - Vibrant Sunrise Orange/Coral */
+.btn-demo {
+  background: linear-gradient(135deg, #ff5e36 0%, #f97316 48%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38),
+              0 4px 18px rgba(249, 115, 22, 0.42),
+              0 2px 4px rgba(0, 0, 0, 0.08);
+}
+.btn-demo:hover {
+  background: linear-gradient(135deg, #ff6f4a 0%, #fb923c 48%, #ea580c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48),
+              0 8px 28px rgba(249, 115, 22, 0.58),
+              0 3px 8px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+
+/* 2. "Send Message" - Vibrant Royal Blue / Electric Violet Gradient */
+.btn-send {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 48%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+              0 4px 18px rgba(79, 70, 229, 0.42),
+              0 2px 4px rgba(0, 0, 0, 0.08);
+}
+.btn-send:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 48%, #8b5cf6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+              0 8px 28px rgba(79, 70, 229, 0.58),
+              0 3px 8px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+.btn-send.btn-sending {
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  cursor: wait;
+  transform: none;
+}
+.btn-send.btn-done {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+              0 4px 18px rgba(16, 185, 129, 0.45);
+}
+
+/* 3. "Contact our team" - Vibrant Cyan / Deep Sapphire Gradient */
+.btn-team {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+              0 4px 18px rgba(37, 99, 235, 0.42),
+              0 2px 4px rgba(0, 0, 0, 0.08);
+}
+.btn-team:hover {
+  background: linear-gradient(135deg, #0369a1 0%, #38bdf8 48%, #2563eb 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+              0 8px 28px rgba(37, 99, 235, 0.58),
+              0 3px 8px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+
+/* 4. "Book Free Demo / Enquire" - Radiant Amber Flame Gradient */
+.btn-enquire {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 45%, #f59e0b 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+              0 4px 18px rgba(245, 158, 11, 0.42),
+              0 2px 4px rgba(0, 0, 0, 0.08);
+}
+.btn-enquire:hover {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 45%, #fbbf24 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+              0 8px 28px rgba(245, 158, 11, 0.58),
+              0 3px 8px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+
+/* 5. "Book a free demo class" - Radiant Rose to Peach Sunset Gradient */
+.btn-demo-class {
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 45%, #ff7849 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+              0 4px 18px rgba(225, 29, 72, 0.42),
+              0 2px 4px rgba(0, 0, 0, 0.08);
+}
+.btn-demo-class:hover {
+  background: linear-gradient(135deg, #f43f5e 0%, #fb7185 45%, #f97316 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+              0 8px 28px rgba(225, 29, 72, 0.58),
+              0 3px 8px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+
+/* CTA Section button: White with high-contrast text and glowing shadow on accent orange background */
 .cta .btn {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: #ffffff;
+  color: #0e1a2b;
+  border-color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2),
+              0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.cta .btn:hover {
+  background: #0e1a2b;
+  color: #ffffff;
+  border-color: #0e1a2b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Ghost / Secondary Button */
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.btn.ghost::before {
+  display: none;
+}
+.btn.ghost:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 6px 20px rgba(232, 89, 12, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Button Icon and Animated Arrow Helpers */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  transition: transform 0.22s ease;
+}
+.btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+.btn:hover .btn-icon-bounce {
+  transform: scale(1.15) rotate(6deg);
+}
+
+/* Spinner for Sending state */
+@keyframes btn-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.btn-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: btn-spin 0.75s linear infinite;
 }
 
 .title {
@@ -580,29 +818,54 @@ img {
 
 /* dialog */
 .dialog {
-  border: 0;
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  width: min(440px, 100% - 2rem);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  padding: 1.75rem;
+  width: min(480px, 100% - 2rem);
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
 .dialog::backdrop {
-  background: rgba(14, 26, 43, .6);
+  background: rgba(14, 26, 43, .65);
+  backdrop-filter: blur(4px);
 }
 
 .dialog-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dialog-head h2 {
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--ink);
 }
 
 .close {
-  background: none;
+  background: #f1f5f9;
   border: 0;
-  font-size: 1.8rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.close:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  transform: rotate(90deg);
 }
 
 /* footer */

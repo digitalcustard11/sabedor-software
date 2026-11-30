@@ -132,15 +132,73 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="btn"
+        className={`btn btn-send ${state.status === "sending" ? "btn-sending" : state.status === "done" ? "btn-done" : ""}`}
         disabled={state.status === "sending" || state.status === "done"}
-        style={{ opacity: state.status === "sending" ? 0.7 : 1 }}
+        style={{
+          width: "100%",
+          padding: "0.92rem 1.6rem",
+          fontSize: "1.05rem",
+          marginTop: "0.5rem"
+        }}
       >
-        {state.status === "sending"
-          ? "Sending Enquiry..."
-          : state.status === "done"
-          ? "Enquiry Sent ✓"
-          : "Send Message"}
+        {state.status === "sending" ? (
+          <>
+            <span className="btn-spinner" aria-hidden="true" />
+            <span>Sending Enquiry...</span>
+          </>
+        ) : state.status === "done" ? (
+          <>
+            <svg
+              className="btn-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Enquiry Sent ✓</span>
+          </>
+        ) : (
+          <>
+            <svg
+              className="btn-icon btn-icon-bounce"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            >
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Send Message</span>
+            <svg
+              className="btn-arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width="16"
+              height="16"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </>
+        )}
       </button>
 
       {state.status === "done" && (
