@@ -37,6 +37,7 @@ export const nav = [
   { href: "/courses", label: "Industrial Training & Courses" },
   { href: "/software", label: "Software Development" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/placement", label: "Our Placement" },
   { href: "/contact", label: "Contact us" },
 ];
 
