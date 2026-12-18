@@ -9,6 +9,18 @@ const EXCLUDED_ROOT_IMAGES = new Set([
   "hero-background.png",
 ]);
 
+
+const STAFF_ORDER = [
+  "Aniruddha More",
+  "Aniket Sir",
+  "Janhavi Mam",
+  "Anushka Mam",
+  "Vaishanvi Mam",
+];
+
+
+const clean = (s = "") => s.toLowerCase().replace(/\s+/g, " ").trim();
+
 function readImagesFromDir(dirPath, urlPrefix, excludedNames = new Set()) {
   if (!fs.existsSync(dirPath)) return [];
 
@@ -56,8 +68,17 @@ export function getGallery() {
 
 export function getStaff() {
   const staffDir = path.join(process.cwd(), "public", "images", "Staff-5");
-  return readImagesFromDir(staffDir, "/images/Staff-5").map((item) => ({
+
+  const staff = readImagesFromDir(staffDir, "/images/Staff-5").map((item) => ({
     ...item,
-    name: path.parse(item.id).name,
+    name: path.parse(item.id).name.replace(/\s+/g, " ").trim(),
   }));
+
+
+  const rank = (name) => {
+    const i = STAFF_ORDER.findIndex((n) => clean(n) === clean(name));
+    return i === -1 ? 999 : i;
+  };
+
+  return staff.sort((a, b) => rank(a.name) - rank(b.name));
 }
