@@ -1,10 +1,8 @@
 import Link from "next/link";
 import DemoButton from "@/components/DemoButton";
-import { getCourses } from "@/lib/data";
 import { highlights, areas, mission, site } from "@/lib/site";
 
-export default async function Home() {
-  const courses = await getCourses();
+export default function Home() {
   return (
     <>
       <section className="hero">
@@ -26,24 +24,21 @@ export default async function Home() {
             </div>
           </div>
 
-          {courses.length > 0 && (
-            <aside className="board" aria-label="Course training programs">
-              <h2>Training Programs & Tracks</h2>
-              <ul>
-                {courses.slice(0, 9).map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/courses#${c.slug}`}>{c.title}</Link>
-                    <span>{c.badge || c.duration || "Details"}</span>
-                  </li>
-                ))}
-              </ul>
-              <div style={{ marginTop: "0.75rem", textAlign: "right" }}>
-                <Link href="/courses" style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--accent, #e67e22)" }}>
-                  View all {courses.length} courses & workshops &rarr;
-                </Link>
+          <aside className="hero-showcase" aria-label="Sabedor Software Event">
+            <div className="hero-showcase-glow" aria-hidden="true" />
+            <div className="hero-showcase-back" aria-hidden="true" />
+            <div className="hero-showcase-card">
+              <img
+                src="/images/event/Event.JPG"
+                alt="Sabedor Software Event"
+                className="hero-showcase-img"
+              />
+              <div className="hero-showcase-badge">
+                <span className="hero-showcase-dot" aria-hidden="true" />
+                <span>Student Success Story</span>
               </div>
-            </aside>
-          )}
+            </div>
+          </aside>
         </div>
       </section>
 
