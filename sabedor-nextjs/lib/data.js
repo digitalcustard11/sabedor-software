@@ -11,11 +11,14 @@ const EXCLUDED_ROOT_IMAGES = new Set([
 
 
 const STAFF_ORDER = [
-  "Aniruddha More",
-  "Aniket Sir",
-  "Janhavi Mam",
-  "Anushka Mam",
-  "Vaishanvi Mam",
+  "Mr. Aniruddha More Director",
+  "Mrs. Chetana More Director",
+  "Janhavi  Donde- Java Developer and Sr Faculty",
+  "Anushka - HR",
+  "Vaishanavi - HR Admin",
+  "Shruti Bore-HR",
+  "Sakshi Mahajan-Admin",
+  "Prachi Salve - Manager"
 ];
 
 
