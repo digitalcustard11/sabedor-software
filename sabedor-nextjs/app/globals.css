@@ -2311,13 +2311,13 @@ th {
 
 /* logo */
 .logo {
-  height: 56px;
+  height: 64px;
   width: auto;
   display: block;
 }
 
 .logo-footer {
-  height: 56px;
+  height: 64px;
   width: auto;
   display: block;
   margin-bottom: 1rem;
